@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modoc County Trivia</title>
+<meta name="claude:search" content="A multiple-choice trivia game about Modoc County in far northeastern California: its towns, history, mountains, lakes, wildlife and schools. Each round draws ten questions; a covered wagon rolls along an emigrant trail beneath the Warner Mountains as you answer, and a county-fair ribbon awards your score. Like a pub quiz or local history quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a local game for students, families and staff, warm and outdoorsy
+   IDEA an emigrant-trail journey across the high desert, judged like a county-fair entry
+   PICTURE dusk scene of the Warner Mountains over Goose Lake and sage; a wagon rolls one stop per question
+   COLOUR sage green ground, dusk violet mountains, rimrock rust accent, white answer card
+   TYPE Alfa Slab One (ranch-sign lettering) + Work Sans
+   LAYOUT scene band full width on top, question card overlapping it, centred column up to 760px; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#6f7f57,#1d2419);--card:light-dark(#ffffff,#262e22);--ink:light-dark(#1f2418,#eef0e6);--soft:light-dark(#5d6551,#b5bca6);--line:light-dark(#d9ddcf,#3d4736);--rust:light-dark(#b0461f,#e0794b);--ok:light-dark(#2f7a3b,#7cc786);--bad:light-dark(#b3261e,#ff8a80);--chip:light-dark(#eef1e6,#313a2b);--sky1:light-dark(#f6b26b,#1b2342);--sky2:light-dark(#8f7cb6,#0c1024);--mt1:light-dark(#5d4f86,#2b2950);--mt2:light-dark(#7a6c9e,#39376a);--lake:light-dark(#9cc3cf,#2e4a63);--sage:light-dark(#8e9c70,#3a4630);--sage2:light-dark(#a8b48a,#4b5a3d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;min-height:100%}
+h1,h2,.slab{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+.scene{position:relative;height:clamp(210px,30vw,300px);overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.title{position:absolute;left:max(5vw,16px);top:clamp(14px,3vw,28px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.title h1{font-size:clamp(30px,5vw,48px)}
+.title p{margin:4px 0 0;font-weight:500;opacity:.92}
+.trail{position:absolute;left:max(5vw,24px);right:max(5vw,24px);bottom:22px;height:44px}
+.road{position:absolute;left:0;right:0;bottom:8px;border-top:3px dashed rgba(255,255,255,.75)}
+.post{position:absolute;bottom:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid #6b5a3c}
+.post.ok{background:var(--ok);border-color:#fff}
+.post.bad{background:var(--bad);border-color:#fff}
+.wagon{position:absolute;bottom:10px;width:58px;margin-left:-29px;transition:left .7s cubic-bezier(.3,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){.wagon{transition:none}}
+main{max-width:760px;margin:-26px auto 0;padding:0 16px 48px;position:relative}
+.card{background:var(--card);border-radius:14px;padding:clamp(18px,4vw,32px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;color:var(--soft);font-weight:500;margin-bottom:14px}
+.tag{background:var(--chip);color:var(--ink);border-radius:99px;padding:3px 12px;font-size:14px}
+.q{font-size:clamp(22px,3.4vw,30px);margin-bottom:20px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:500 17px/1.3 "Work Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--rust)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--chip);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt.wrong b{background:var(--bad);color:#fff}
+.fact{margin-top:18px;padding:14px 16px;border-left:4px solid var(--rust);background:var(--chip);border-radius:0 10px 10px 0}
+.fact strong{display:block;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.btn{min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--rust);color:#fff;font:700 16px "Work Sans",system-ui,sans-serif;cursor:pointer}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.end{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ribbon{width:130px}
+.end h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.end p{margin:4px 0}
+[hidden]{display:none!important}
+.review{margin-top:22px;padding:0;list-style:none;display:grid;gap:10px}
+.review li{padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.review .mk{font-weight:700}
+.review .y{color:var(--ok)}
+.review .n{color:var(--bad)}
+.foot{color:#eef0e6;opacity:.85;font-size:14px;text-align:center;margin-top:20px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.cats button{min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Work Sans",system-ui,sans-serif;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+@media(max-width:600px){.end{grid-template-columns:1fr;justify-items:center;text-align:center}.ribbon{width:110px}.title p{display:none}}
+</style>
+</head>
+<body>
+<header class="scene" aria-hidden="false">
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient>
+      <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lake)"/><stop offset="1" stop-color="var(--sky1)" stop-opacity=".6"/></linearGradient>
+      <g id="sb"><ellipse cx="0" cy="0" rx="22" ry="10" fill="var(--sage2)"/><ellipse cx="-8" cy="-6" rx="12" ry="8" fill="var(--sage2)"/><ellipse cx="9" cy="-5" rx="11" ry="7" fill="var(--sage)"/></g>
+    </defs>
+    <rect width="1200" height="300" fill="url(#sky)"/>
+    <circle cx="930" cy="92" r="26" fill="#fff3d6" opacity=".85"/>
+    <path d="M0 190 L120 150 L210 168 L330 112 L420 140 L520 96 L600 126 L700 70 L780 104 L860 88 L960 132 L1060 108 L1200 150 L1200 300 L0 300Z" fill="var(--mt2)"/>
+    <path d="M700 70 L735 92 L716 90 L700 100 L688 86Z M520 96 L548 114 L520 110 L506 116Z" fill="#fff" opacity=".8"/>
+    <path d="M0 215 L160 182 L300 200 L460 160 L640 196 L820 168 L1000 190 L1200 172 L1200 300 L0 300Z" fill="var(--mt1)"/>
+    <path d="M0 236 Q300 222 640 228 T1200 230 L1200 300 L0 300Z" fill="url(#lk)"/>
+    <path d="M0 252 Q260 238 560 250 T1200 246 L1200 300 L0 300Z" fill="var(--sage)"/>
+    <g id="sage"></g>
+  </svg>
+  <div class="title"><h1>Modoc County Trivia</h1><p>Ten questions on the trail from Goose Lake to Surprise Valley</p></div>
+  <div class="trail" aria-hidden="true"><div class="road"></div><div id="posts"></div>
+    <svg class="wagon" id="wagon" viewBox="0 0 60 40"><path d="M10 26 Q8 6 30 4 Q52 6 50 26Z" fill="#fbf7ee" stroke="#6b5a3c" stroke-width="2"/><path d="M20 6 V26 M30 4 V26 M40 6 V26" stroke="#d8cdb6" stroke-width="2"/><rect x="6" y="24" width="48" height="6" rx="2" fill="#8a5a33"/><circle cx="15" cy="33" r="6" fill="#4a3a26" stroke="#d8b98a" stroke-width="2"/><circle cx="45" cy="33" r="6" fill="#4a3a26" stroke="#d8b98a" stroke-width="2"/></svg>
+  </div>
+</header>
+<main>
+  <section class="card" id="app" aria-live="polite"></section>
+  <p class="foot">Facts drawn from public sources on Modoc County history and geography. Best score is kept in this browser only.</p>
+</main>
+<script>
+{
+const Q=[
+["Places","What is the county seat of Modoc County?",["Alturas","Cedarville","Adin","Canby"],0,"Alturas is the county seat and the only incorporated city in Modoc County."],
+["Places","Before it was renamed Alturas, the town was known by what name?",["Dorris Bridge","Pit Crossing","Hot Springs","Warner Station"],0,"It was called Dorris Bridge after the Dorris family's bridge over the Pit River. \"Alturas\" is Spanish for \"heights.\""],
+["Places","Modoc County sits in which corner of California?",["Northeast","Northwest","Southeast","Central coast"],0,"Modoc is California's far northeastern corner, bordering both Oregon and Nevada."],
+["Places","Which large lake straddles the California–Oregon line in Modoc County?",["Goose Lake","Eagle Lake","Clear Lake","Honey Lake"],0,"Goose Lake stretches across the state line, with Lakeview, Oregon, near its north end."],
+["Places","Which California county lies directly south of Modoc?",["Lassen","Plumas","Shasta","Sierra"],0,"Lassen County is to the south; Siskiyou is to the west."],
+["Places","Which Nevada county borders Modoc on the east?",["Washoe","Humboldt","Elko","Pershing"],0,"Washoe County, home of Reno, runs along Modoc's eastern edge."],
+["Places","Which Modoc community is famous for its unusual name, said to come from a tired postmaster's \"It's likely we'll never get a name\"?",["Likely","Lookout","Canby","Davis Creek"],0,"Likely, south of Alturas, is the town in the story. The South Fork of the Pit River flows past it."],
+["Places","Which U.S. highway runs north–south through Alturas?",["US 395","US 97","US 101","US 50"],0,"US 395 crosses Modoc from Lassen County to Oregon. State Route 299 is the main east–west road."],
+["Places","Cedarville, Eagleville, Lake City and Fort Bidwell are all in which valley?",["Surprise Valley","Big Valley","Warner Valley","Hot Springs Valley"],0,"Surprise Valley lies east of the Warner Mountains, along the Nevada line."],
+["Nature","Which mountain range runs along Modoc County's eastern side?",["Warner Mountains","Sierra Nevada","Trinity Alps","Ruby Mountains"],0,"The Warner Mountains rise between Alturas and Surprise Valley."],
+["Nature","What is the highest peak in the Warner Mountains?",["Eagle Peak","Mount Shasta","Lassen Peak","Hat Mountain"],0,"Eagle Peak, at about 9,890 feet, is Modoc County's highest point. It sits in the South Warner Wilderness."],
+["Nature","Which river's North and South Forks meet at Alturas?",["Pit River","Klamath River","Feather River","Truckee River"],0,"The Pit River's forks join at Alturas, then the river flows west toward Shasta Lake."],
+["Nature","Near Davis Creek, rockhounds dig for what shiny volcanic glass?",["Obsidian","Jade","Turquoise","Opal"],0,"The Davis Creek area is known for obsidian, including colorful rainbow and sheen obsidian."],
+["Nature","Devil's Garden, in the Modoc National Forest, is the largest Forest Service territory for which animals?",["Wild horses","Bison","Elk","Mountain goats"],0,"The Devil's Garden Plateau Wild Horse Territory is the largest managed by the U.S. Forest Service."],
+["Nature","Which bird, famous for its springtime strutting displays, lives in Modoc's sagebrush?",["Greater sage-grouse","Wild turkey","Roadrunner","Prairie chicken"],0,"Greater sage-grouse gather on open leks to strut, puffing out the air sacs on their chests."],
+["Nature","Which wildlife refuge sits just south of Alturas?",["Modoc National Wildlife Refuge","Sacramento NWR","Malheur NWR","Klamath Marsh NWR"],0,"The Modoc National Wildlife Refuge protects wetlands used by migrating waterfowl and sandhill cranes."],
+["Nature","Surprise Valley's three large shallow lakes are called the Upper, Middle and Lower what?",["Alkali Lakes","Salt Lakes","Soda Lakes","Goose Lakes"],0,"The Alkali Lakes fill and shrink with the seasons on the valley floor."],
+["Nature","Most of Modoc County lies on which high, volcanic landform?",["The Modoc Plateau","The Great Valley","The Colorado Plateau","The Coast Ranges"],0,"The Modoc Plateau is a broad lava tableland, about 4,000 to 5,000 feet high."],
+["History","In what year was Modoc County created from part of Siskiyou County?",["1874","1850","1901","1925"],0,"Modoc County was formed in 1874, the year after the Modoc War ended."],
+["History","The Modoc leader Kintpuash was better known by what name?",["Captain Jack","Chief Joseph","Sitting Bull","Winnemucca"],0,"Kintpuash, called Captain Jack, led Modoc people during the Modoc War of 1872–73."],
+["History","The name \"Modoc\" comes from a word usually translated as what?",["People of the south","People of the lake","Mountain people","River people"],0,"\"Modoc\" is usually traced to a Klamath word meaning southerners, or people of the south."],
+["History","Which 1846 emigrant route crossed northern Modoc County past Goose Lake?",["Applegate Trail","Oregon Trail main route","Santa Fe Trail","Mormon Trail"],0,"The Applegate Trail brought wagons over the Warner Mountains at Fandango Pass and down to Goose Lake."],
+["History","Fandango Pass got its name from emigrants who did what there?",["Danced to keep warm","Found gold","Fought a battle","Lost their wagons"],0,"The story goes that cold emigrants camped nearby danced a fandango to stay warm."],
+["History","Fort Bidwell, at the north end of Surprise Valley, began as what in 1865?",["A U.S. Army post","A gold-mining camp","A railroad depot","A fur-trading fort"],0,"Fort Bidwell was an Army post; today it is home to the Fort Bidwell Indian Community of Paiute people."],
+["History","During World War II, the Tule Lake camp near Newell held whom?",["Japanese Americans","Prisoners of war only","Navy sailors","Gold miners"],0,"About 29,000 Japanese Americans were incarcerated there. It is now Tule Lake National Monument."],
+["History","The Pit River Tribe, whose homeland includes the Pit River country around Alturas, is made up of bands of which peoples?",["Achumawi and Atsugewi","Hopi and Zuni","Washoe","Yurok and Karuk"],0,"Eleven bands of Achumawi and Atsugewi people make up the Pit River Tribe."],
+["Today","Which of these is one of Modoc County's three school districts?",["Surprise Valley Joint Unified","Goose Lake Unified","Warner Valley Unified","Pit River Unified"],0,"The three are Modoc Joint Unified, Surprise Valley Joint Unified and Tulelake Basin Joint Unified."],
+["Today","Modoc High School is in which town?",["Alturas","Cedarville","Tulelake","Adin"],0,"Modoc High is in Alturas, in Modoc Joint Unified School District."],
+["Today","About how many people lived in Modoc County at the 2020 census?",["About 8,700","About 25,000","About 2,000","About 60,000"],0,"8,700 people lived in Modoc in 2020. Only Alpine and Sierra counties had fewer."],
+["Today","About how big is Modoc County?",["About 4,200 square miles","About 900 square miles","About 12,000 square miles","About 400 square miles"],0,"At about 4,200 square miles, it is larger than Rhode Island and Delaware put together."]
+];
+const CATS=["All","Places","Nature","History","Today"];
+const N=10,KEY="modoc-trivia-best";
+const app=document.getElementById("app"),posts=document.getElementById("posts"),wagon=document.getElementById("wagon");
+let S;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const best=()=>{try{return +localStorage.getItem(KEY)||0}catch(e){return 0}};
+const saveBest=v=>{try{if(v>best())localStorage.setItem(KEY,v)}catch(e){}};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newRound(cat){
+  const pool=Q.map((q,i)=>i).filter(i=>cat==="All"||Q[i][0]===cat);
+  const ids=shuffle(pool).slice(0,N);
+  S={cat,ids,orders:ids.map(i=>shuffle([0,1,2,3])),i:0,picks:[],phase:"q"};
+  render();
+}
+function drawTrail(){
+  const n=S.ids.length;
+  posts.innerHTML=S.ids.map((_,k)=>{const p=S.picks[k];const c=p===undefined?"":p===Q[S.ids[k]][3]?"ok":"bad";return `<span class="post ${c}" style="left:${(k+1)/(n+1)*100}%"></span>`}).join("");
+  const at=S.phase==="end"?n+1:S.i+(S.phase==="a"?1:0);
+  wagon.style.left=(at/(n+1)*100)+"%";
+}
+function score(){return S.picks.filter((p,k)=>p===Q[S.ids[k]][3]).length}
+function render(){
+  drawTrail();
+  if(S.phase==="end")return renderEnd();
+  const q=Q[S.ids[S.i]],ord=S.orders[S.i],pick=S.picks[S.i],done=S.phase==="a";
+  app.innerHTML=`<div class="meta"><span>Question ${S.i+1} of ${S.ids.length}</span><span class="tag">${esc(q[0])}</span><span>Score ${score()}</span></div>
+  <h2 class="q">${esc(q[1])}</h2>
+  <div class="opts">${ord.map((o,k)=>{let c="";if(done){if(o===q[3])c="right";else if(o===pick)c="wrong"}return `<button class="opt ${c}" data-o="${o}" ${done?"disabled":""}><b>${"ABCD"[k]}</b><span>${esc(q[2][o])}</span></button>`}).join("")}</div>
+  ${done?`<div class="fact"><strong>${pick===q[3]?"Right!":"Not quite. It's "+esc(q[2][q[3]])+"."}</strong>${esc(q[4])}</div>
+  <div class="row"><button class="btn" id="next">${S.i+1<S.ids.length?"Next question":"See my ribbon"}</button></div>`:""}`;
+  if(done)document.getElementById("next").focus();
+}
+function ribbon(sc,n){
+  const r=sc/n;const [col,label]=r>=.9?["#1f4fbf","1st"]:r>=.7?["#c62828","2nd"]:r>=.5?["#f2f2f2","3rd"]:["#2e8b57","Entry"];
+  const ink=col==="#f2f2f2"?"#333":"#fff";
+  return `<svg class="ribbon" viewBox="0 0 120 180" role="img" aria-label="${label} place ribbon"><path d="M38 90 L20 175 L42 160 L56 178 L62 95Z M82 90 L100 175 L78 160 L64 178 L58 95Z" fill="${col}" stroke="#0002"/>${Array.from({length:16},(_,k)=>{const a=k/16*Math.PI*2;return `<circle cx="${60+Math.cos(a)*44}" cy="${62+Math.sin(a)*44}" r="12" fill="${col}" stroke="#0002"/>`}).join("")}<circle cx="60" cy="62" r="40" fill="${col}"/><circle cx="60" cy="62" r="31" fill="none" stroke="${ink}" stroke-opacity=".5" stroke-width="2"/><text x="60" y="58" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="${label==="Entry"?17:24}" fill="${ink}">${label}</text><text x="60" y="80" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="700" font-size="13" fill="${ink}">${sc} / ${n}</text></svg>`;
+}
+function renderEnd(){
+  const sc=score(),n=S.ids.length;saveBest(sc);
+  const msg=sc===n?"A perfect run. You know Modoc like the back of your hand.":sc>=n*.7?"Blue-ribbon close. You know your way around the county.":sc>=n*.5?"A solid ride across the high desert.":"Every trip over Fandango Pass teaches something. Try another round.";
+  app.innerHTML=`<div class="end">${ribbon(sc,n)}<div><h2>You scored ${sc} of ${n}</h2><p>${msg}</p><p style="color:var(--soft)">Best score in this browser: ${best()} of ${N}</p></div></div>
+  <div class="row"><button class="btn alt" id="rev">Review answers</button><button class="btn" id="again">Play again</button></div>
+  <p style="margin:18px 0 0;font-weight:500">Pick a topic for the next round</p>
+  <div class="cats">${CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===S.cat}">${c}</button>`).join("")}</div>
+  <ul class="review" id="list" hidden>${S.ids.map((id,k)=>{const q=Q[id],ok=S.picks[k]===q[3];return `<li><span class="mk ${ok?"y":"n"}">${ok?"Right":"Missed"}</span> · ${esc(q[1])}<br><strong>${esc(q[2][q[3]])}</strong>${ok?"":` <span style="color:var(--soft)">(you said ${esc(q[2][S.picks[k]])})</span>`}</li>`}).join("")}</ul>`;
+}
+app.addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&S.phase==="q"){S.picks[S.i]=+o.dataset.o;S.phase="a";return render()}
+  if(e.target.id==="next"){S.i++;S.phase=S.i<S.ids.length?"q":"end";return render()}
+  if(e.target.id==="again")return newRound(S.cat);
+  if(e.target.id==="rev"){const l=document.getElementById("list");l.hidden=!l.hidden;e.target.textContent=l.hidden?"Review answers":"Hide answers";return}
+  const c=e.target.closest("[data-c]");
+  if(c)return newRound(c.dataset.c);
+});
+document.addEventListener("keydown",e=>{
+  if(!S||S.phase!=="q")return;
+  const k="abcd".indexOf(e.key.toLowerCase());
+  if(k>=0){const b=app.querySelectorAll(".opt")[k];if(b)b.click()}
+});
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+document.getElementById("sage").innerHTML=Array.from({length:34},(_,k)=>{const x=k/33*1200+rnd()*30-15,y=262+rnd()*34,s=.6+rnd()*.9;return `<use href="#sb" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"/>`}).join("");
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.ids&&d.ids.every(i=>Q[i])){S=d;render()}else newRound("All")};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
