@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modoc County Trivia</title>
-<meta name="claude:search" content="A multiple-choice trivia game about Modoc County in far northeastern California: its towns, history, mountains, lakes, wildlife and schools. Each round draws ten questions; a covered wagon rolls along an emigrant trail beneath the Warner Mountains as you answer, and a county-fair ribbon awards your score. Like a pub quiz or local history quiz.">
+<meta name="claude:search" content="A multiple-choice trivia game about Modoc County in far northeastern California: its towns, history, mountains, lakes, wildlife and its schools and districts. Each round draws ten questions; a covered wagon rolls along an emigrant trail beneath the Warner Mountains as you answer, and a county-fair ribbon awards your score. Like a pub quiz or local history quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -126,12 +126,25 @@ const Q=[
 ["History","Fort Bidwell, at the north end of Surprise Valley, began as what in 1865?",["A U.S. Army post","A gold-mining camp","A railroad depot","A fur-trading fort"],0,"Fort Bidwell was an Army post; today it is home to the Fort Bidwell Indian Community of Paiute people."],
 ["History","During World War II, the Tule Lake camp near Newell held whom?",["Japanese Americans","Prisoners of war only","Navy sailors","Gold miners"],0,"About 29,000 Japanese Americans were incarcerated there. It is now Tule Lake National Monument."],
 ["History","The Pit River Tribe, whose homeland includes the Pit River country around Alturas, is made up of bands of which peoples?",["Achumawi and Atsugewi","Hopi and Zuni","Washoe","Yurok and Karuk"],0,"Eleven bands of Achumawi and Atsugewi people make up the Pit River Tribe."],
-["Today","Which of these is one of Modoc County's three school districts?",["Surprise Valley Joint Unified","Goose Lake Unified","Warner Valley Unified","Pit River Unified"],0,"The three are Modoc Joint Unified, Surprise Valley Joint Unified and Tulelake Basin Joint Unified."],
-["Today","Modoc High School is in which town?",["Alturas","Cedarville","Tulelake","Adin"],0,"Modoc High is in Alturas, in Modoc Joint Unified School District."],
+["Schools","Which of these is one of Modoc County's three school districts?",["Surprise Valley Joint Unified","Goose Lake Unified","Warner Valley Unified","Pit River Unified"],0,"The three are Modoc Joint Unified, Surprise Valley Joint Unified and Tulelake Basin Joint Unified."],
+["Schools","Modoc High School is in which town?",["Alturas","Cedarville","Tulelake","Adin"],0,"Modoc High is in Alturas, in Modoc Joint Unified School District."],
+["Schools","Alturas Elementary, Modoc Middle and Modoc High all belong to which district?",["Modoc Joint Unified","Surprise Valley Joint Unified","Tulelake Basin Joint Unified","Lassen Union"],0,"Modoc Joint Unified, based in Alturas, is the county's largest district, with about 770 students in 2025–26."],
+["Schools","Which is Modoc County's smallest school district by enrollment?",["Surprise Valley Joint Unified","Modoc Joint Unified","Tulelake Basin Joint Unified","They're all the same size"],0,"Surprise Valley Joint Unified, in Cedarville, is the smallest of the three districts."],
+["Schools","Surprise Valley High and Surprise Valley Elementary are in which town?",["Cedarville","Fort Bidwell","Eagleville","Likely"],0,"Both Surprise Valley schools are in Cedarville, the largest town in Surprise Valley."],
+["Schools","Tulelake Basin Joint Unified is a \"joint\" district because it spans Modoc and which other county?",["Siskiyou","Lassen","Shasta","Klamath County, Oregon"],0,"The district serves both sides of the county line: Newell is in Modoc, and the city of Tulelake is in Siskiyou."],
+["Schools","Besides Modoc High, which other high school is part of Modoc Joint Unified?",["Warner High","Goose Lake High","Pit River High","Big Valley High"],0,"Warner High is the other high school in Modoc Joint Unified, which runs five schools in all."],
+["Schools","Which Modoc Joint Unified school is a community day school?",["High Desert Community Day","Sagebrush Community Day","Eagle Peak Community Day","Rimrock Community Day"],0,"High Desert Community Day is one of Modoc Joint Unified's five schools."],
+["Schools","Which Modoc County school had the most students in 2025–26?",["Alturas Elementary","Modoc High","Tulelake Basin Elementary","Modoc Middle"],0,"Alturas Elementary had about 320 students, the most of any school in the county."],
+["Schools","On the 2026 California School Dashboard, which high school had a 100% graduation rate?",["Tulelake High","Modoc High","Surprise Valley High","Warner High"],0,"All 38 students in Tulelake High's graduating group finished, earning the top color, Blue."],
+["Schools","About what share of Modoc High's graduating group earned a diploma, on the 2026 Dashboard?",["About 9 in 10","About 1 in 2","About 2 in 3","About 3 in 4"],0,"Modoc High's graduation rate was 91.8%."],
+["Schools","Which Modoc district has the largest share of English learners?",["Tulelake Basin Joint Unified","Modoc Joint Unified","Surprise Valley Joint Unified","They're all about the same"],0,"About one in three Tulelake Basin students is an English learner, compared with about 1 in 20 in Modoc Joint Unified."],
+["Schools","On the California School Dashboard, which color marks the highest level of performance?",["Blue","Green","Gold","Purple"],0,"The five colors run from Red (lowest) through Orange, Yellow and Green to Blue (highest)."],
+["Schools","Which test do California students take each spring to show progress learning English?",["ELPAC","CAASPP","SAT","CAST"],0,"The Summative ELPAC is the English Language Proficiency Assessments for California. CAASPP covers English and math, and CAST covers science."],
+["Schools","Which state test measures science, in grades 5, 8 and once in high school?",["CAST","ELPAC","PSAT","CAHSEE"],0,"CAST is the California Science Test, part of the CAASPP system."],
 ["Today","About how many people lived in Modoc County at the 2020 census?",["About 8,700","About 25,000","About 2,000","About 60,000"],0,"8,700 people lived in Modoc in 2020. Only Alpine and Sierra counties had fewer."],
 ["Today","About how big is Modoc County?",["About 4,200 square miles","About 900 square miles","About 12,000 square miles","About 400 square miles"],0,"At about 4,200 square miles, it is larger than Rhode Island and Delaware put together."]
 ];
-const CATS=["All","Places","Nature","History","Today"];
+const CATS=["All","Places","Nature","History","Schools","Today"];
 const N=10,KEY="modoc-trivia-best";
 const app=document.getElementById("app"),posts=document.getElementById("posts"),wagon=document.getElementById("wagon");
 let S;
